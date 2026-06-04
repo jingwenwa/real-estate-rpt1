@@ -1,0 +1,21 @@
+# FastMCP Server dependencies
+fastmcp>=3.1.1
+
+# HANA Cloud database connectivity
+hdbcli>=2.28.17
+
+# SAP AI SDK (includes GenAI Hub)
+sap-ai-sdk-gen[all]
+
+# Additional utilities
+python-dotenv>=1.2.2
+
+# Machine Learning dependencies (production)
+pandas>=3.0.1
+numpy>=2.4.3
+
+# SAP HANA ML (for PAL model training and inference)
+hana-ml>=2.28.26031701
+
+# Setup/Training only dependencies
+scikit-learn>=1.6.0

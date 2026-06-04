@@ -1,0 +1,30 @@
+[project]
+name = "sap-joule-mcp-server"
+version = "1.0.0"
+description = "FastMCP server for SAP Joule Agents with HANA Cloud database and Brave Search API access"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "SAP Developer", email = "developer@sap.com"}
+]
+keywords = ["fastmcp", "mcp", "sap", "joule", "hana", "brave-search", "database"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    # Production Runtime
+    "fastmcp>=3.1.1",
+    "hdbcli>=2.28.17",
+    "sap-ai-sdk-gen[all]",
+    "python-dotenv>=1.2.2",
+    "pandas>=3.0.1",
+    "numpy>=2.4.3",
+    "hana-ml>=2.28.26031701",
+    # Setup/Training
+    "scikit-learn>=1.6.0",
+]

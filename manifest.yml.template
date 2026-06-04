@@ -1,0 +1,38 @@
+---
+applications:
+- name: your-app-name
+  memory: 4G
+  disk_quota: 4G
+  instances: 1
+  buildpacks:
+    - python_buildpack
+  command: python server.py
+  env:
+    # Python Configuration
+    PYTHONUNBUFFERED: "true"
+    PYTHONDONTWRITEBYTECODE: "true"
+
+    # SAP HANA Cloud Configuration
+    HANA_HOST: "your-hana-instance-id.hana.prod-region.hanacloud.ondemand.com"
+    HANA_PORT: "443"
+    HANA_USER: "DBADMIN"
+    HANA_PASSWORD: "your-hana-password"
+    HANA_DATABASE: "DBADMIN"
+    HANA_ENCRYPT: "true"
+
+    # SAP GenAI Hub - RPT-1 Small Model
+    RPT1SMALL_DEPLOYMENT_ID: "your-rpt1-deployment-id"
+
+    # SAP AI Core Credentials
+    AICORE_CLIENT_ID: "your-aicore-client-id"
+    AICORE_CLIENT_SECRET: "your-aicore-client-secret"
+    AICORE_AUTH_URL: "https://your-auth-subdomain.authentication.region.hana.ondemand.com"
+    AICORE_BASE_URL: "https://api.ai.prod.region.aws.ml.hana.ondemand.com/v2"
+    AICORE_RESOURCE_GROUP: "default"
+
+  health-check-type: port
+  timeout: 180
+
+  # Optional: Uncomment to bind to specific route
+  # routes:
+  #   - route: your-app-name.cfapps.region.hana.ondemand.com
